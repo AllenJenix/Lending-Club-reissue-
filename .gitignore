@@ -6,6 +6,12 @@ data/external/
 data/holdout_prof/
 !data/**/.gitkeep
 
+# Reference material (public repo): original report PDF and LS team notebooks stay local.
+# They may contain team members' names / student IDs and are joint team work.
+docs/reference/*.pdf
+docs/reference/ls_code/*
+!docs/reference/ls_code/.gitkeep
+
 # Large outputs
 experiments/*/
 !experiments/.gitkeep

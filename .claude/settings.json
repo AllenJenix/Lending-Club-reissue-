@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./docs/reference/ls_code/**)",
+      "Edit(./docs/reference/ls_code/**)",
+      "Bash(*ls_code*)",
+      "PowerShell(*ls_code*)"
+    ]
+  }
+}
