@@ -1,0 +1,6 @@
+# Desktop: official runs (DEC-22). Profiles change HOW things are computed, never WHAT.
+name: desktop
+sample_frac: 1.0
+workers: 8
+device: cuda            # RTX 3080 10GB
+csv_block_size_mb: 64   # RAM 32GB

@@ -1,0 +1,6 @@
+# Laptop: development only (DEC-22). Profiles change HOW things are computed, never WHAT.
+name: laptop
+sample_frac: 1.0        # < 1.0 allowed for development runs only; validation/final_eval refuse it
+workers: 4
+device: cuda            # RTX 3050 Laptop 4GB
+csv_block_size_mb: 32   # streaming CSV block size for `lcrl data` (RAM 15.4GB, often <4GB free)

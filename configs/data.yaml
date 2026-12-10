@@ -1,0 +1,26 @@
+# Data paths and period boundaries (spec 6, DATA-01/05/08/13; DEC-08/09/14/16).
+# Fold boundaries and embargo details are added in M1b.
+
+paths:
+  # Despite the .gzip extension, the file is an uncompressed CSV (checked in M0, 2026-12-10).
+  raw_csv: data/raw/Loan_status_2007-2020Q3.gzip
+  data_dictionary: data/raw/LCDataDictionary.xlsx
+  # Output of `lcrl data`: hive-partitioned parquet, all columns string, issue_year=YYYY folders.
+  yearly_parquet_dir: data/interim/loans_by_year
+  reports_dir: reports
+  experiments_dir: experiments
+
+raw:
+  # The first CSV column has an empty name (pandas index written by the uploader).
+  # It is renamed so parquet/polars handle it; values are kept as is.
+  index_column_rename: _row_index
+  issue_date_column: issue_d
+
+periods:
+  # Content analysis (default rates, returns) only for issue_year <= this (absolute rule 7, DEC-16).
+  content_analysis_max_year: 2013
+  dev_end: "2013-12"
+  eval_start: "2014-01"
+  eval_end: "2017-09"          # 36-month cap (DEC-08)
+  eval_end_60m: "2015-09"      # 60-month sensitivity cap
+  embargo_months: 36           # strict embargo (DEC-13)

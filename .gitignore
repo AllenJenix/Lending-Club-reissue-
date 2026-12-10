@@ -1,0 +1,37 @@
+# Data (SW-07, absolute rule 5: data/raw is never committed)
+data/raw/
+data/interim/
+data/processed/
+data/external/
+data/holdout_prof/
+!data/**/.gitkeep
+
+# Large outputs
+experiments/*/
+!experiments/.gitkeep
+*.parquet
+*.gzip
+*.gz
+*.pt
+*.zip
+models/
+
+# Python / tools
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+
+# Notebook checkpoints
+.ipynb_checkpoints/

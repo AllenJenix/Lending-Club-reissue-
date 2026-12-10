@@ -1,0 +1,64 @@
+[project]
+name = "lcrl"
+version = "0.1.0"
+description = "Lending Club credit scoring + Sharpe-objective RL loan approval (LS Model reissue)"
+readme = "README.md"
+requires-python = "==3.14.*"
+dependencies = [
+    # data
+    "polars>=2.2",
+    "pyarrow>=26",
+    "pandas>=3.1",
+    "numpy>=2.5",
+    "scipy>=1.18",
+    "openpyxl>=3.1",
+    # modeling
+    "scikit-learn>=1.9",
+    "xgboost>=3.4",
+    "torch>=2.15",
+    "stable-baselines3>=2.9",
+    "gymnasium>=1.3",
+    # CLI, config
+    "typer>=0.29",
+    "pydantic>=2.14",
+    "pyyaml>=6",
+    "psutil>=7",
+    # figures
+    "matplotlib>=3.10",
+]
+
+[project.scripts]
+lcrl = "lcrl.cli:app"
+
+[dependency-groups]
+dev = [
+    "pytest>=9",
+    "ruff>=0.14",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+# PyTorch CUDA 13.2 build for both machines (DEC-22, SW-01).
+# explicit = true: only torch is fetched from this index.
+[tool.uv]
+# Prefer a python.org-installed (signed) interpreter: Windows application control
+# blocked the unsigned uv-managed python.exe on the laptop (M0, 2026-12-10).
+# Falls back to a managed download if no system 3.14 exists.
+python-preference = "system"
+
+[[tool.uv.index]]
+name = "pytorch-cu132"
+url = "https://download.pytorch.org/whl/cu132"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu132" }]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
