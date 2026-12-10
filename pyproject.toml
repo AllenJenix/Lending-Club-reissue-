@@ -42,12 +42,6 @@ build-backend = "uv_build"
 
 # PyTorch CUDA 13.2 build for both machines (DEC-22, SW-01).
 # explicit = true: only torch is fetched from this index.
-[tool.uv]
-# Prefer a python.org-installed (signed) interpreter: Windows application control
-# blocked the unsigned uv-managed python.exe on the laptop (M0, 2026-12-10).
-# Falls back to a managed download if no system 3.14 exists.
-python-preference = "system"
-
 [[tool.uv.index]]
 name = "pytorch-cu132"
 url = "https://download.pytorch.org/whl/cu132"

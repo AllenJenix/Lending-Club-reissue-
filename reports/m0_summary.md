@@ -12,12 +12,12 @@
 | 디스크·메모리 | 디스크 여유 92.7GB, 실행 직전 사용 가능 메모리 3.0GB, 변환 중 최대 0.9GB | 흘려 읽기가 의도대로 작동 |
 | 연도별 parquet 변환 | 36초, `data/interim/loans_by_year/issue_year=YYYY` | 완료 |
 | D9 두 값 | 2007~2010에만 있음, 2,749건, 부도율 27.7%(일반 15.5%) | **DEC-19 유지** |
-| Python 3.14 설치 | 핵심 패키지 모두 설치됨 | **DEC-22 유지(3.13으로 내리지 않음)** |
+| Python 3.14 설치 | 3.14.10으로 고정(`.python-version`), 핵심 패키지 모두 설치·불러오기 정상 | **DEC-22 유지(3.13으로 내리지 않음)** |
 | 노트북 GPU | torch(CUDA 13.2판)와 XGBoost(CUDA 13.3판) 모두 GPU 계산 성공, CUDA Toolkit 없이 동작 | 통과 |
 | CUDA판 torch의 CPU 대체 | GPU를 숨기면 CPU로 정상 계산 | 통과 |
 | gymnasium 버전 | 1.4.0(SB3 2.9가 공식 확인한 범위는 1.3) | 불러오기는 됨. 실제 호환은 M4에서 확인 |
 | 데스크톱 `uv sync`·GPU | **아직 확인 안 함**(저장소를 데스크톱으로 옮겨야 함) | 남은 일 |
-| 노트북 scikit-learn | **스마트 앱 컨트롤이 DLL을 막아 불러오지 못함** | 남은 일(7절) |
+| 노트북 스마트 앱 컨트롤 | 처음에는 uv가 받은 Python, `lcrl.exe`·`pytest.exe`, scikit-learn DLL을 막음. 사용자가 끈 뒤 모두 정상 | 해결(사용자 결정) |
 
 ## 2. 이번에 내린 판단과 근거
 
@@ -79,7 +79,7 @@
 | 디스크에 먼저 압축 해제 | 애초에 압축 파일이 아니었다 |
 | 자료형 자동 추측으로 읽기 | 초기 연도 빈 열 때문에 틀린다(DEC-22) |
 | 전수표를 전체 기간 값별 건수로 한 번에 | 2014년 이후 부도 건수가 드러나 절대 규칙 7 위반 |
-| uv가 받는 Python 3.14.10 | 노트북 스마트 앱 컨트롤이 막음. python.org 3.14.0을 대신 씀 |
+| python.org 3.14.0으로 우회, `python -m lcrl`로 실행 | 스마트 앱 컨트롤을 끈 뒤 필요 없어짐. 두 기기 패치 버전을 맞추려 uv가 받는 3.14.10으로 고정 |
 | Python 3.13으로 내리기 | 3.14 설치 자체는 성공해서 필요 없음 |
 
 ## 5. 용어 풀이
@@ -92,9 +92,9 @@
 
 ## 6. 설치된 주요 버전(PyPI, 2026-12-10)
 
-Python 3.14.0, torch 2.15.0+cu132, xgboost 3.4.1, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, polars 2.2.0, pyarrow 26.0.1, scikit-learn 1.10.0(지난 조회 1.9.1에서 올라감), stable-baselines3 2.9.2, gymnasium 1.4.0, pydantic 2.14.4, typer 0.29.3.
+Python 3.14.10, torch 2.15.0+cu132, xgboost 3.4.1, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, polars 2.2.0, pyarrow 26.0.1, scikit-learn 1.10.0(지난 조회 1.9.1에서 올라감), stable-baselines3 2.9.2, gymnasium 1.4.0, pydantic 2.14.4, typer 0.29.3.
 
 ## 7. 남은 일(M1a 전에 사용자와 정할 것)
 
-1. **노트북 scikit-learn 차단(스마트 앱 컨트롤)**: 해결 방안은 대화창에 따로 정리했다. 결정 후 이 절을 고친다.
+1. **데스크톱 스마트 앱 컨트롤 상태**: 켜져 있으면 노트북과 같은 차단이 생긴다. PowerShell에서 `(Get-MpComputerStatus).SmartAppControlState`로 확인한다.
 2. **데스크톱 확인**: 저장소를 데스크톱으로 옮긴 뒤 `uv sync`와 `uv run lcrl check_gpu --profile desktop`을 실행한다. 원본은 git에 없으므로 `data/raw/`에 따로 복사해야 한다.

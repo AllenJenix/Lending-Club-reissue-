@@ -46,7 +46,6 @@ make는 쓰지 않는다(DEC-21). 환경은 Python 3.14 + uv, `uv.lock` 커밋(D
   - `data`(M0): 원본 CSV → 연도별 parquet 변환, `reports/m0_data_check.md`(loan_status 전수표)
   - `eda`(M1a), `prepare`(M1b: label·레지스트리·outcomes·fold 분할·전처리), `check`(M1b: 레지스트리·분할·엠바고 검사), `baselines`(M3), `train --fold N --seed K`(M4)
 - 테스트: `uv run pytest`
-- 노트북은 스마트 앱 컨트롤이 uv가 만든 실행 파일(`lcrl.exe`, `pytest.exe`)을 막으므로 `uv run python -m lcrl …`, `uv run python -m pytest`로 실행한다. 두 형태는 같은 코드를 실행한다.
 - test 데이터는 `uv run lcrl final_eval`(M6)로만 연다. 한 번만 실행되며, `sample_frac`이 1.0이 아니면 거부한다.
 - 모든 명령은 실행 기록을 `experiments/<시각-명령-커밋>/run.json`에 남긴다.
 - 공식 실행은 데스크톱(RTX 3080)에서 한다. 한 분석은 한 기기·한 장치로 돌린다. 노트북은 개발용이다.
