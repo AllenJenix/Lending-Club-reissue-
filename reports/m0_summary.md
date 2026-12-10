@@ -16,7 +16,7 @@
 | 노트북 GPU | torch(CUDA 13.2판)와 XGBoost(CUDA 13.3판) 모두 GPU 계산 성공, CUDA Toolkit 없이 동작 | 통과 |
 | CUDA판 torch의 CPU 대체 | GPU를 숨기면 CPU로 정상 계산 | 통과 |
 | gymnasium 버전 | 1.4.0(SB3 2.9가 공식 확인한 범위는 1.3) | 불러오기는 됨. 실제 호환은 M4에서 확인 |
-| 데스크톱 `uv sync`·GPU | **아직 확인 안 함**(저장소를 데스크톱으로 옮겨야 함) | 남은 일 |
+| 데스크톱 `uv sync`·GPU·변환 | Windows 10이라 스마트 앱 컨트롤 없음. 같은 버전 설치, RTX 3080에서 torch·XGBoost GPU 계산 성공, `lcrl data` 결과가 노트북과 완전히 같음(SHA-256, 행·열 수, 연도별 행 수) | 통과 |
 | 노트북 스마트 앱 컨트롤 | 처음에는 uv가 받은 Python, `lcrl.exe`·`pytest.exe`, scikit-learn DLL을 막음. 사용자가 끈 뒤 모두 정상 | 해결(사용자 결정) |
 
 ## 2. 이번에 내린 판단과 근거
@@ -94,7 +94,8 @@
 
 Python 3.14.10, torch 2.15.0+cu132, xgboost 3.4.1, numpy 2.5.5, scipy 1.18.1, pandas 3.1.2, polars 2.2.0, pyarrow 26.0.1, scikit-learn 1.10.0(지난 조회 1.9.1에서 올라감), stable-baselines3 2.9.2, gymnasium 1.4.0, pydantic 2.14.4, typer 0.29.3.
 
-## 7. 남은 일(M1a 전에 사용자와 정할 것)
+## 7. 남은 일
 
-1. **데스크톱 스마트 앱 컨트롤 상태**: 켜져 있으면 노트북과 같은 차단이 생긴다. PowerShell에서 `(Get-MpComputerStatus).SmartAppControlState`로 확인한다.
-2. **데스크톱 확인**: 저장소를 데스크톱으로 옮긴 뒤 `uv sync`와 `uv run lcrl check_gpu --profile desktop`을 실행한다. 원본은 git에 없으므로 `data/raw/`에 따로 복사해야 한다.
+M0 확인 항목은 모두 끝났다. 남은 것은 사용자의 이 요약 승인이다. 승인되면 M1a(EDA, 권장 노력 수준 high)를 새 세션에서 시작한다.
+
+참고(데스크톱): 예전 CUDA Toolkit 12.6이 설치돼 있고 `CUDA_PATH`가 그것을 가리킨다. 지금은 문제없지만, 나중에 GPU 오류가 나면 먼저 의심할 곳이다.
