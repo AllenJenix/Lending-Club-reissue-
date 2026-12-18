@@ -1,0 +1,143 @@
+name,dictionary_name,bucket,verdict_by_meaning,timing,meaning,reason,verdict,verdict_note
+_row_index,,id_text_other,ban,clear,원본 CSV의 행 번호(데이터 사전에 없음),식별 번호나 주소일 뿐 신청자 정보가 아니다,ban,
+id,id,id_text_other,ban,clear,대출 공고의 고유 번호,식별 번호나 주소일 뿐 신청자 정보가 아니다,ban,
+loan_amnt,loan_amnt,application,allow,check,신청 금액,신청 금액이다. 사전에 '심사 부서가 줄이면 줄인 값이 반영된다'고 적혀 있다. 줄이는 일은 승인 결정 안에서 일어난다,allow,
+funded_amnt,funded_amnt,funding,ban,clear,실행 금액,투자금이 모인 뒤에 정해진다(DATA-03 기본 금지),ban,
+funded_amnt_inv,funded_amnt_inv,funding,ban,clear,투자자가 댄 금액,투자금이 모인 뒤에 정해진다(DATA-03 기본 금지),ban,
+term,term,application,allow,clear,만기(36 또는 60개월),신청자가 고른 만기다,allow,
+int_rate,int_rate,application,allow,clear,대출 금리,LC가 심사 때 매긴 값이라 승인 결정 때 있다,allow,
+installment,installment,application,allow,check,월 상환액,사전은 '대출이 실행되면 낼 금액'이라고 한다. 신청 금액 기준인지 실행 금액 기준인지 데이터로 확인해야 한다,ban,실행 금액(funded_amnt)으로 계산된 값이다. 신청 금액·금리·만기로 다시 계산한 값을 대신 쓴다
+grade,grade,application,allow,clear,LC 등급,LC가 심사 때 매긴 값이라 승인 결정 때 있다,allow,
+sub_grade,sub_grade,application,allow,clear,LC 세부 등급,LC가 심사 때 매긴 값이라 승인 결정 때 있다,allow,
+emp_title,emp_title,id_text_other,ban,clear,직업. 2013-09-23 이전 공고는 회사 이름이라 중간에 뜻이 바뀐다,신청 때 적는 글이지만 자유 텍스트라 이번 범위에서 쓰지 않는다(DATA-12 후속 실험),ban,
+emp_length,emp_length,application,allow,clear,근속 연수,신청서에 적는 값이다,allow,
+home_ownership,home_ownership,application,allow,clear,주거 형태(신청서 또는 신용조회),신청서에 적는 값이다,allow,
+annual_inc,annual_inc,application,allow,clear,신청자가 적은 연 소득,신청서에 적는 값이다,allow,
+verification_status,verification_status,application,allow,check,소득 확인 여부,소득 확인은 심사 과정의 일이지만 사전에 시점이 없다,allow,
+issue_d,issue_d,funding,ban,check,발행월,대출이 실행된 달이다. 분할과 코호트의 기준이며 모델 입력은 아니다,ban,모델 입력으로는 금지. 신용 이력 길이(발행월 - 첫 계좌 달)를 셀 때 기준 날짜로만 쓰는 예외를 둔다(DEC-27)
+loan_status,loan_status,after_funding,ban,clear,대출 상태,결말(label)이다,ban,
+pymnt_plan,pymnt_plan,after_funding,ban,clear,상환 계획 변경 여부,상환이 시작된 뒤에 생기는 값이다,ban,
+url,url,id_text_other,ban,clear,공고 페이지 주소(id가 들어 있음),식별 번호나 주소일 뿐 신청자 정보가 아니다,ban,
+purpose,purpose,application,allow,clear,대출 용도,신청서에 적는 값이다,allow,
+title,title,id_text_other,ban,clear,신청자가 쓴 대출 제목,신청 때 적는 글이지만 자유 텍스트라 이번 범위에서 쓰지 않는다(DATA-12 후속 실험),ban,
+zip_code,zip_code,application,allow,clear,우편번호 앞 3자리,신청서에 적는 값이다,allow,
+addr_state,addr_state,application,allow,clear,거주 주,신청서에 적는 값이다,allow,
+dti,dti,application,allow,clear,월 부채 상환액 / 월 소득,신용조회의 부채와 신청서의 소득으로 계산한다,allow,
+delinq_2yrs,delinq_2yrs,application,allow,check,최근 2년 30일 이상 연체 횟수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+earliest_cr_line,earliest_cr_line,application,allow,check,가장 오래된 신용 계좌를 연 달,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+fico_range_low,fico_range_low,application,allow,check,FICO 구간 하한,사전은 '대출 실행 때의 FICO'라고 한다. 나중에 다시 조회한 값은 last_fico_*로 따로 있다,allow,
+fico_range_high,fico_range_high,application,allow,check,FICO 구간 상한,사전은 '대출 실행 때의 FICO'라고 한다. 나중에 다시 조회한 값은 last_fico_*로 따로 있다,allow,
+inq_last_6mths,inq_last_6mths,application,allow,check,최근 6개월 신용조회 횟수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_last_delinq,mths_since_last_delinq,application,allow,check,마지막 연체 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_last_record,mths_since_last_record,application,allow,check,마지막 공공기록 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+open_acc,open_acc,application,allow,check,열려 있는 신용 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+pub_rec,pub_rec,application,allow,check,불리한 공공기록 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+revol_bal,revol_bal,application,allow,check,회전 신용 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+revol_util,revol_util,application,allow,check,회전 신용 사용률,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+total_acc,total_acc,application,allow,check,전체 신용 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+initial_list_status,initial_list_status,funding,ban,check,최초 공고 방식(W = 통째 / F = 쪼개기),승인한 뒤 투자자에게 공고할 때 정하는 판매 방식이다. 승인 결정 때는 아직 없는 값으로 읽는다,ban,
+out_prncp,out_prncp,after_funding,ban,clear,남은 원금,상환이 시작된 뒤에 생기는 값이다,ban,
+out_prncp_inv,out_prncp_inv,after_funding,ban,clear,남은 원금(투자자 몫),상환이 시작된 뒤에 생기는 값이다,ban,
+total_pymnt,total_pymnt,after_funding,ban,clear,받은 돈 합계,상환이 시작된 뒤에 생기는 값이다,ban,
+total_pymnt_inv,total_pymnt_inv,after_funding,ban,clear,받은 돈 합계(투자자 몫),상환이 시작된 뒤에 생기는 값이다,ban,
+total_rec_prncp,total_rec_prncp,after_funding,ban,clear,받은 원금,상환이 시작된 뒤에 생기는 값이다,ban,
+total_rec_int,total_rec_int,after_funding,ban,clear,받은 이자,상환이 시작된 뒤에 생기는 값이다,ban,
+total_rec_late_fee,total_rec_late_fee,after_funding,ban,clear,받은 연체료,상환이 시작된 뒤에 생기는 값이다,ban,
+recoveries,recoveries,after_funding,ban,clear,상각 뒤 회수금,상환이 시작된 뒤에 생기는 값이다,ban,
+collection_recovery_fee,collection_recovery_fee,after_funding,ban,clear,상각 뒤 추심 수수료,상환이 시작된 뒤에 생기는 값이다,ban,
+last_pymnt_d,last_pymnt_d,after_funding,ban,clear,마지막 상환 달,상환이 시작된 뒤에 생기는 값이다,ban,
+last_pymnt_amnt,last_pymnt_amnt,after_funding,ban,clear,마지막 상환 금액,상환이 시작된 뒤에 생기는 값이다,ban,
+next_pymnt_d,next_pymnt_d,after_funding,ban,clear,다음 상환 예정 달,상환이 시작된 뒤에 생기는 값이다,ban,
+last_credit_pull_d,last_credit_pull_d,after_funding,ban,clear,마지막 신용조회 달,실행 뒤에 다시 조회한 값이다,ban,
+last_fico_range_high,last_fico_range_high,after_funding,ban,clear,마지막 조회 FICO 상한,실행 뒤에 다시 조회한 값이다,ban,
+last_fico_range_low,last_fico_range_low,after_funding,ban,clear,마지막 조회 FICO 하한,실행 뒤에 다시 조회한 값이다,ban,
+collections_12_mths_ex_med,collections_12_mths_ex_med,application,allow,check,최근 12개월 추심 건수(의료 제외). 이 대출이 아니라 과거 빚의 추심이다,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_last_major_derog,mths_since_last_major_derog,application,allow,check,마지막 90일 이상 연체 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+policy_code,policy_code,id_text_other,ban,clear,1 = 공개 상품 / 2 = 비공개 신상품,상품 공개 여부를 나타내는 관리용 값이다,ban,
+application_type,application_type,application,allow,clear,단독 / 공동 신청,신청 형태와 공동 신청자가 낸 값이다,allow,
+annual_inc_joint,annual_inc_joint,application,allow,clear,공동 신청자 합산 연 소득,신청 형태와 공동 신청자가 낸 값이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+dti_joint,dti_joint,application,allow,clear,공동 신청자 합산 dti,신청 형태와 공동 신청자가 낸 값이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+verification_status_joint,verified_status_joint,application,allow,check,공동 소득 확인 여부,소득 확인은 심사 과정의 일이지만 사전에 시점이 없다(사전의 이름은 verified_status_joint),ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+acc_now_delinq,acc_now_delinq,application,allow,check,지금 연체 중인 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+tot_coll_amt,tot_coll_amt,application,allow,check,지금까지의 추심 금액 합계,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+tot_cur_bal,tot_cur_bal,application,allow,check,모든 계좌의 현재 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+open_acc_6m,open_acc_6m,application,allow,check,최근 6개월에 연 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+open_act_il,open_act_il,application,allow,check,사용 중인 할부 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+open_il_12m,open_il_12m,application,allow,check,최근 12개월에 연 할부 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+open_il_24m,open_il_24m,application,allow,check,최근 24개월에 연 할부 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+mths_since_rcnt_il,mths_since_rcnt_il,application,allow,check,가장 최근 할부 계좌 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+total_bal_il,total_bal_il,application,allow,check,할부 잔액 합계,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+il_util,il_util,application,allow,check,할부 한도 대비 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+open_rv_12m,open_rv_12m,application,allow,check,최근 12개월에 연 회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+open_rv_24m,open_rv_24m,application,allow,check,최근 24개월에 연 회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+max_bal_bc,max_bal_bc,application,allow,check,회전 계좌 중 가장 큰 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+all_util,all_util,application,allow,check,전체 한도 대비 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+total_rev_hi_lim,total_rev_hi_lim,application,allow,check,회전 신용 한도 합계,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+inq_fi,inq_fi,application,allow,check,개인 금융 조회 횟수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+total_cu_tl,total_cu_tl,application,allow,check,금융회사 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+inq_last_12m,inq_last_12m,application,allow,check,최근 12개월 신용조회 횟수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+acc_open_past_24mths,acc_open_past_24mths,application,allow,check,최근 24개월에 연 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+avg_cur_bal,avg_cur_bal,application,allow,check,계좌당 평균 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+bc_open_to_buy,bc_open_to_buy,application,allow,check,신용카드 남은 한도,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+bc_util,bc_util,application,allow,check,신용카드 사용률,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+chargeoff_within_12_mths,chargeoff_within_12_mths,application,allow,check,최근 12개월 상각 건수. 이 대출이 아니라 과거 빚의 상각이다,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+delinq_amnt,delinq_amnt,application,allow,check,지금 연체 중인 계좌의 연체 금액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mo_sin_old_il_acct,mo_sin_old_il_acct,application,allow,check,가장 오래된 할부 계좌 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mo_sin_old_rev_tl_op,mo_sin_old_rev_tl_op,application,allow,check,가장 오래된 회전 계좌 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mo_sin_rcnt_rev_tl_op,mo_sin_rcnt_rev_tl_op,application,allow,check,가장 최근 회전 계좌 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mo_sin_rcnt_tl,mo_sin_rcnt_tl,application,allow,check,가장 최근 계좌 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mort_acc,mort_acc,application,allow,check,주택담보 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_recent_bc,mths_since_recent_bc,application,allow,check,가장 최근 신용카드 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_recent_bc_dlq,mths_since_recent_bc_dlq,application,allow,check,가장 최근 신용카드 연체 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_recent_inq,mths_since_recent_inq,application,allow,check,가장 최근 신용조회 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+mths_since_recent_revol_delinq,mths_since_recent_revol_delinq,application,allow,check,가장 최근 회전 신용 연체 후 지난 달 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_accts_ever_120_pd,num_accts_ever_120_pd,application,allow,check,120일 이상 연체한 적 있는 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_actv_bc_tl,num_actv_bc_tl,application,allow,check,사용 중인 신용카드 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_actv_rev_tl,num_actv_rev_tl,application,allow,check,사용 중인 회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_bc_sats,num_bc_sats,application,allow,check,정상 신용카드 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_bc_tl,num_bc_tl,application,allow,check,신용카드 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_il_tl,num_il_tl,application,allow,check,할부 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_op_rev_tl,num_op_rev_tl,application,allow,check,열린 회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_rev_accts,num_rev_accts,application,allow,check,회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_rev_tl_bal_gt_0,num_rev_tl_bal_gt_0,application,allow,check,잔액이 있는 회전 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_sats,num_sats,application,allow,check,정상 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_tl_120dpd_2m,num_tl_120dpd_2m,application,allow,check,지금 120일 연체 중인 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_tl_30dpd,num_tl_30dpd,application,allow,check,지금 30일 연체 중인 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_tl_90g_dpd_24m,num_tl_90g_dpd_24m,application,allow,check,최근 24개월 90일 이상 연체 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+num_tl_op_past_12m,num_tl_op_past_12m,application,allow,check,최근 12개월에 연 계좌 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+pct_tl_nvr_dlq,pct_tl_nvr_dlq,application,allow,check,연체한 적 없는 계좌 비율,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+percent_bc_gt_75,percent_bc_gt_75,application,allow,check,한도의 75%를 넘게 쓴 신용카드 비율,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+pub_rec_bankruptcies,pub_rec_bankruptcies,application,allow,check,파산 기록 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+tax_liens,tax_liens,application,allow,check,세금 체납 압류 수,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+tot_hi_cred_lim,tot_hi_cred_lim,application,allow,check,전체 신용 한도,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+total_bal_ex_mort,total_bal_ex_mort,application,allow,check,주택담보 제외 잔액,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+total_bc_limit,total_bc_limit,application,allow,check,신용카드 한도 합계,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+total_il_high_credit_limit,total_il_high_credit_limit,application,allow,check,할부 한도 합계,신용조회 값이다. 사전에 조회 시점이 없다. 다시 조회한 값은 last_*로 따로 있으므로 신청 때 조회한 값으로 읽는다,allow,
+revol_bal_joint,revol_bal_joint,application,allow,clear,공동 신청자 합산 회전 잔액,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_fico_range_low,sec_app_fico_range_low,application,allow,clear,둘째 신청자 FICO 하한(사전은 high/low 설명이 서로 바뀌어 있음),공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_fico_range_high,sec_app_fico_range_high,application,allow,clear,둘째 신청자 FICO 상한(같음),공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_earliest_cr_line,sec_app_earliest_cr_line,application,allow,clear,둘째 신청자의 가장 오래된 계좌,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_inq_last_6mths,sec_app_inq_last_6mths,application,allow,clear,둘째 신청자의 최근 6개월 조회,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_mort_acc,sec_app_mort_acc,application,allow,clear,둘째 신청자의 주택담보 계좌,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_open_acc,sec_app_open_acc,application,allow,clear,둘째 신청자의 열린 계좌,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_revol_util,sec_app_revol_util,application,allow,clear,둘째 신청자의 회전 사용률,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_open_act_il,sec_app_open_act_il,application,allow,clear,둘째 신청자의 사용 중 할부,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_num_rev_accts,sec_app_num_rev_accts,application,allow,clear,둘째 신청자의 회전 계좌,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_chargeoff_within_12_mths,sec_app_chargeoff_within_12_mths,application,allow,clear,둘째 신청자의 12개월 상각,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+sec_app_collections_12_mths_ex_med,sec_app_collections_12_mths_ex_med,application,allow,clear,둘째 신청자의 12개월 추심,공동 신청자의 신용조회 값이다. 사전에 '신청 시점'이라고 적혀 있거나 같은 묶음이다,ban,"~2013에 값이 하나도 없어 신호로 확인할 수 없고, 공식 평가의 어떤 fold도 학습할 수 없다"
+hardship_flag,hardship_flag,after_funding,ban,clear,상환 곤란 프로그램 여부,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_type,hardship_type,after_funding,ban,clear,프로그램 종류,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_reason,hardship_reason,after_funding,ban,clear,프로그램 사유,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_status,hardship_status,after_funding,ban,clear,프로그램 상태,상환이 어려워진 뒤에 생기는 기록이다,ban,
+deferral_term,deferral_term,after_funding,ban,clear,덜 내는 개월 수,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_amount,hardship_amount,after_funding,ban,clear,프로그램 중 월 이자,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_start_date,hardship_start_date,after_funding,ban,clear,프로그램 시작일,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_end_date,hardship_end_date,after_funding,ban,clear,프로그램 종료일,상환이 어려워진 뒤에 생기는 기록이다,ban,
+payment_plan_start_date,payment_plan_start_date,after_funding,ban,clear,프로그램 첫 납부일,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_length,hardship_length,after_funding,ban,clear,프로그램 개월 수,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_dpd,hardship_dpd,after_funding,ban,clear,프로그램 시작 때 연체 일수,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_loan_status,hardship_loan_status,after_funding,ban,clear,프로그램 시작 때 대출 상태,상환이 어려워진 뒤에 생기는 기록이다,ban,
+orig_projected_additional_accrued_interest,orig_projected_additional_accrued_interest,after_funding,ban,clear,프로그램으로 늘어날 이자,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_payoff_balance_amount,hardship_payoff_balance_amount,after_funding,ban,clear,프로그램 시작 때 상환 잔액,상환이 어려워진 뒤에 생기는 기록이다,ban,
+hardship_last_payment_amount,hardship_last_payment_amount,after_funding,ban,clear,프로그램 직전 상환액,상환이 어려워진 뒤에 생기는 기록이다,ban,
+debt_settlement_flag,debt_settlement_flag,after_funding,ban,clear,상각 뒤 채무 조정 여부,상환이 어려워진 뒤에 생기는 기록이다,ban,

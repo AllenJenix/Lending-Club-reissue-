@@ -24,7 +24,7 @@ from typing import Annotated
 import psutil
 import typer
 
-from lcrl.config import PROJECT_ROOT, load_data_config, load_profile
+from lcrl.config import PROJECT_ROOT, load_data_config, load_eda_config, load_profile
 from lcrl.runlog import file_sha256, write_run_record
 
 app = typer.Typer(add_completion=False, no_args_is_help=True, help=__doc__)
@@ -127,8 +127,33 @@ def _not_yet(milestone: str) -> None:
 
 @app.command("eda")
 def eda(profile: ProfileOpt = "laptop") -> None:
-    """M1a: EDA on <=2013 issues (DATA-13)."""
-    _not_yet("M1a")
+    """M1a: EDA on <=2013 issues (DATA-13). Writes reports/eda_numbers.md."""
+    from lcrl.eda.run import check_inputs, run_eda
+
+    prof = load_profile(profile)
+    cfg = load_data_config()
+    eda_cfg = load_eda_config()
+    problems = check_inputs(cfg)
+    if problems:
+        typer.echo("\n".join(problems))
+        raise typer.Exit(code=1)
+    result = run_eda(cfg, eda_cfg)
+    run_dir = write_run_record(
+        cfg.paths.experiments_dir, "eda",
+        {
+            "profile": prof.model_dump(),
+            "config": {"data": cfg.model_dump(), "eda": eda_cfg.model_dump()},
+            "dtb3_sha256": file_sha256(cfg.paths.dtb3_csv),
+            "available_memory": _gb(psutil.virtual_memory().available),
+            "sections_done": result.sections_done,
+            "files": [str(f) for f in result.files],
+        },
+    )
+    if not result.sections_done:
+        typer.echo("계산하는 절이 아직 없다. 설정과 입력 파일만 확인했다.")
+    typer.echo("만든 파일:")
+    for f in [*result.files, run_dir / "run.json"]:
+        typer.echo(f"  {f.resolve()}")
 
 
 @app.command("prepare")

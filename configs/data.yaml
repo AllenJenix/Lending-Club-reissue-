@@ -7,6 +7,8 @@ paths:
   data_dictionary: data/raw/LCDataDictionary.xlsx
   # Output of `lcrl data`: hive-partitioned parquet, all columns string, issue_year=YYYY folders.
   yearly_parquet_dir: data/interim/loans_by_year
+  # FRED DTB3, daily, annual percent (DATA-09).
+  dtb3_csv: data/external/DTB3.csv
   reports_dir: reports
   experiments_dir: experiments
 
@@ -21,6 +23,6 @@ periods:
   content_analysis_max_year: 2013
   dev_end: "2013-12"
   eval_start: "2014-01"
-  eval_end: "2017-09"          # 36-month cap (DEC-08)
-  eval_end_60m: "2015-09"      # 60-month sensitivity cap
+  eval_end: "2017-04"          # 36-month cap (DEC-28: repayment records stop around 2020-05)
+  eval_end_60m: "2015-04"      # 60-month sensitivity cap
   embargo_months: 36           # strict embargo (DEC-13)

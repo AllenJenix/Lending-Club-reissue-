@@ -1,0 +1,20 @@
+# M1a EDA settings (docs/plans/m1a_eda_plan.md). Data paths are in data.yaml.
+
+# PROVISIONAL return settings (decisions.md "M1a p_t 임시 계산"). Confirmed or changed in M2.
+# Every number computed with them is marked "임시 계산" in the reports.
+provisional_returns:
+  investor_service_fee: 0.01      # also taken from recoveries
+  recovery_lag_months: 0
+  recovery_lag_months_also: [3]   # reported next to the main value
+
+# Exam gauge (DEC-25, plan B-4).
+gauge:
+  first_month: "2010-01"
+  last_month: "2013-12"
+  min_volume_share: 0.8           # floor by amount (DEC-06)
+  sample_months: 40               # length of the official evaluation (DEC-28)
+  n_boot: 1000                    # EVAL-05 minimum
+  min_block_months: 3             # DEC-12
+  sensitivity_blocks: [3, 6, 12]
+  multiplier: 2.8                 # 1.96 (5% level) + 0.84 (80% power)
+  seed: 20261215                  # bootstrap draws and tie-breaking
