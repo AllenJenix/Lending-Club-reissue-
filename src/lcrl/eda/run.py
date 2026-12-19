@@ -12,7 +12,7 @@ from pathlib import Path
 
 from lcrl.config import DataConfig, EdaConfig
 from lcrl.data.load import CONTENT_FIRST_YEAR, CONTENT_LAST_YEAR, STRUCTURE_LAST_YEAR
-from lcrl.eda import leakage, structure
+from lcrl.eda import derived, drift, gauge_section, label, leakage, realized, structure
 
 Section = Callable[[DataConfig, EdaConfig], str | tuple[str, list[Path]]]
 
@@ -21,11 +21,11 @@ SECTIONS: list[tuple[str, Section | None]] = [
     ("① 누수 분석(~2013)", leakage.section),
     ("전체 기간 구조 점검", structure.section),
     ("첫 fold 학습 데이터 조건(DEC-26)", structure.first_fold_section),
-    ("② label 정의와 검열", None),
-    ("③ 시기별 변화", None),
-    ("④ 실현 수익률(임시 계산)", None),
-    ("시험의 눈금(DEC-25)", None),
-    ("⑤ 파생변수 후보", None),
+    ("② label 정의와 검열", label.section),
+    ("③ 시기별 변화", drift.section),
+    ("④ 실현 수익률(임시 계산)", realized.section),
+    ("시험의 눈금(DEC-25)", gauge_section.section),
+    ("⑤ 파생변수 후보", derived.section),
 ]
 
 

@@ -1,6 +1,6 @@
 """How sensitive is the final exam? Smallest detectable Sharpe difference (DEC-25, plan B-4).
 
-gauge   2.8 x SE of the 45-month Sharpe difference: the smallest true difference we would detect
+gauge   2.8 x SE of the 40-month Sharpe difference: the smallest true difference we would detect
         80% of the time at the 5% level (1.96 + 0.84).
 line G  the largest Sharpe gain over B0 among three simple filters. If even these, which have an
         unfair advantage, gain less than the gauge, the exam is too blunt: stop and discuss.
