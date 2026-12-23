@@ -16,6 +16,8 @@ class DataPaths(BaseModel):
     data_dictionary: Path
     yearly_parquet_dir: Path
     dtb3_csv: Path
+    feature_registry: Path
+    processed_dir: Path
     reports_dir: Path
     experiments_dir: Path
 

@@ -158,8 +158,28 @@ def eda(profile: ProfileOpt = "laptop") -> None:
 
 @app.command("prepare")
 def prepare(profile: ProfileOpt = "laptop") -> None:
-    """M1b: label, registry, outcomes, fold/embargo split, per-fold preprocessing."""
-    _not_yet("M1b")
+    """M1b: registry, label, state and outcomes tables for <=2013 issues (folds: next step)."""
+    from lcrl.data.prepare import run_prepare
+
+    prof = load_profile(profile)
+    cfg = load_data_config()
+    r = run_prepare(cfg)
+    typer.echo(f"읽은 대출 {r.rows_read:,}건, 미종결이라 뺀 대출 {r.unfinished_excluded:,}건, "
+               f"표에 담은 대출 {r.loans:,}건")
+    typer.echo("0으로 적힌 '해당 없음'을 빈 값으로 고친 대출: "
+               + ", ".join(f"{c} {n:,}건" for c, n in r.zeros_made_blank.items()))
+    for t in r.labels:
+        typer.echo(f"{t['term']}개월물 {t['loans']:,}건, 부도율 {t['default_rate']:.2%} "
+                   f"(D9 {t['d9_loans']:,}건을 빼면 {t['default_rate_without_d9']:.2%})")
+    typer.echo("36개월물 누적: " + ", ".join(f"~{y} {n:,}" for y, n in r.loans_36m_up_to.items()))
+    run_dir = write_run_record(
+        cfg.paths.experiments_dir, "prepare",
+        {"profile": prof.model_dump(), "config": cfg.model_dump(), "result": asdict(r)},
+    )
+    typer.echo("만든 파일:")
+    for f in [*r.files, run_dir / "run.json"]:
+        typer.echo(f"  {f.resolve()}")
+    typer.echo("분할과 전처리는 아직 없다(M1b 세션 3).")
 
 
 @app.command("check")

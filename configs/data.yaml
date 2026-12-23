@@ -9,6 +9,10 @@ paths:
   yearly_parquet_dir: data/interim/loans_by_year
   # FRED DTB3, daily, annual percent (DATA-09).
   dtb3_csv: data/external/DTB3.csv
+  # Which variables may be used (DATA-03). Written by `lcrl prepare`, committed.
+  feature_registry: data/feature_registry.csv
+  # state.parquet and outcomes.parquet, issues up to 2013 only (DEC-31).
+  processed_dir: data/processed
   reports_dir: reports
   experiments_dir: experiments
 

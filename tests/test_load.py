@@ -117,8 +117,10 @@ PARQUET_READERS = re.compile(
     r"|ParquetFile|ParquetDataset|read_table|duckdb"
 )
 # load.py is the EDA loader. convert.py and status_table.py are M0 steps. envcheck.py only
-# imports the package by name to see that it is installed; it opens no file.
-MAY_READ_PARQUET = {"data/load.py", "data/convert.py", "data/status_table.py", "envcheck.py"}
+# imports the package by name to see that it is installed; it opens no file. tables.py reads back
+# state and outcomes, which hold issues up to 2013 only (M1b plan, A6).
+MAY_READ_PARQUET = {"data/load.py", "data/convert.py", "data/status_table.py", "envcheck.py",
+                    "data/tables.py"}
 
 
 def test_only_the_loader_reads_parquet() -> None:

@@ -1,0 +1,57 @@
+# Inputs each model really gets (DEC-32 to DEC-35). data/feature_registry.csv says what MAY be used.
+# The same list for every fold. tests/test_registry.py checks: registered, allowed, and the RL
+# policy sees no raw information the credit model lacks.
+
+credit_model:
+  # amounts
+  - loan_amnt
+  - annual_inc
+  - revol_bal
+  - installment_requested      # derived
+  # other continuous
+  - int_rate
+  - dti
+  - revol_util
+  - fico_avg                   # derived
+  - credit_history_months      # derived
+  # counts
+  - delinq_2yrs
+  - inq_last_6mths
+  - open_acc
+  - pub_rec
+  - total_acc
+  # ordered categories
+  - grade
+  - sub_grade
+  - emp_length
+  # unordered categories
+  - home_ownership
+  - verification_status
+  - purpose
+
+rl_policy:
+  - loan_amnt
+  - annual_inc
+  - revol_bal
+  - installment_requested
+  - int_rate
+  - dti
+  - revol_util
+  - fico_avg
+  - credit_history_months
+  - delinq_2yrs
+  - inq_last_6mths
+  - open_acc
+  - pub_rec
+  - total_acc
+  - grade
+  - sub_grade
+  - emp_length
+  - home_ownership
+  - verification_status
+  - purpose
+
+# Not used yet. Checked in M4 stage 1 (~2012 -> 2013).
+m4_candidates:
+  - payment_to_income          # RL policy only
+  - mths_since_last_delinq     # if kept, goes into both lists
